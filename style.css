@@ -23,6 +23,7 @@ body {
     background-color: var(--deep-blue);
     line-height: 1.6;
     scroll-behavior: smooth;
+    padding-top: 60px; /* 确保内容不会被固定导航栏遮挡 */
 }
 
 /* 导航栏样式 */
@@ -61,19 +62,15 @@ body {
     border-bottom: 2px solid var(--gold-accent);
 }
 
-/* 首页主屏 (Hero Section) 样式 - Blue Desert 核心风格 */
+/* 首页主屏 (Hero Section) 样式 - 仅用于 index.html */
 .hero-section {
-    height: 100vh;
+    height: calc(100vh - 60px); 
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    /* 模拟 Blue Desert 的深邃背景 */
     background: linear-gradient(180deg, var(--deep-blue) 0%, var(--midnight-blue) 100%);
-    /* 可以添加一张低透明度的星空或沙丘纹理图作为背景 */
-    /* background-image: url('desert-texture.svg'); */ 
     background-size: cover;
-    padding-top: 60px; /* 避开固定导航栏 */
 }
 
 .hero-content h1 {
@@ -102,16 +99,29 @@ body {
 }
 
 .cta-button:hover {
-    background-color: #f0c96c; /* 亮一点的金色 */
+    background-color: #f0c96c;
     transform: translateY(-2px);
 }
 
-/* 内容板块基础样式 */
+/* ---------------------------------- */
+/* 通用内容板块和卡片样式 */
+/* ---------------------------------- */
 .content-section {
-    padding: 4rem 10%;
-    min-height: 50vh;
+    padding: 4rem 5%;
     background-color: var(--midnight-blue);
-    margin-top: 1px; /* 分隔背景色 */
+    margin-top: 1px;
+}
+
+/* 首页简述内容 */
+.history-intro {
+    background-color: var(--midnight-blue);
+    padding: 4rem 10%;
+}
+.history-intro p {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    font-size: 1.1rem;
 }
 
 .section-title {
@@ -122,25 +132,18 @@ body {
     margin-bottom: 3rem;
 }
 
-.history-intro p {
-    max-width: 800px;
-    margin: 0 auto 2rem;
-    text-align: center;
-    font-size: 1.1rem;
-}
-
-/* 卡片样式 */
 .cards-container {
     display: flex;
     justify-content: center;
     gap: 30px;
+    flex-wrap: wrap; /* 允许换行 */
 }
 
 .card {
-    background-color: rgba(13, 34, 63, 0.7); /* 深蓝半透明 */
+    background-color: rgba(13, 34, 63, 0.7);
     padding: 1.5rem;
     border-radius: 8px;
-    border-left: 3px solid var(--gold-accent); /* 金色高亮边 */
+    border-left: 3px solid var(--gold-accent);
     width: 300px;
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -154,6 +157,89 @@ body {
     color: var(--sand-color);
     margin-bottom: 0.5rem;
 }
+
+/* ---------------------------------- */
+/* 经络页面 (meridian.html) 专属样式 */
+/* ---------------------------------- */
+
+.meridian-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 主内容区和子午流注区 */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-content h3 {
+    font-family: 'Noto Serif SC', serif;
+    color: var(--gold-accent);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(212, 197, 160, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+.meridian-list {
+    list-style: none;
+}
+
+.meridian-list li {
+    background-color: var(--deep-blue);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 5px solid var(--sand-color);
+    transition: background-color 0.2s;
+}
+
+.meridian-list li:hover {
+    background-color: #1a3861; /* 更深的蓝，突出悬停效果 */
+}
+
+.meridian-list strong {
+    color: var(--gold-accent);
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* 子午流注时间表样式 */
+.zheng-meridian, .zhao-flow {
+    background-color: var(--deep-blue);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--sand-color);
+    margin-bottom: 20px;
+}
+
+.zhao-flow h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.flow-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.flow-table th, .flow-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--midnight-blue);
+    text-align: left;
+}
+
+.flow-table th {
+    background-color: var(--midnight-blue);
+    color: var(--gold-accent);
+    font-family: 'Noto Serif SC', serif;
+    width: 30%;
+}
+
+.flow-table td {
+    color: var(--light-text);
+}
+
 
 /* 页脚 */
 footer {
