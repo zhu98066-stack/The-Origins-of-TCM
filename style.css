@@ -1,0 +1,165 @@
+/* 引入字体，确保标题的古典美感 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap');
+
+/* Blue Desert 主题色定义 */
+:root {
+    --deep-blue: #0D223F; /* 深海蓝/背景主色 */
+    --midnight-blue: #1A2B47; /* 午夜蓝/模块背景色 */
+    --sand-color: #D4C5A0; /* 沙色/重要文字或边框 */
+    --gold-accent: #D4AF37; /* 淡金色/高亮色 */
+    --light-text: #EAEAEA; /* 浅灰白/正文颜色 */
+}
+
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--light-text);
+    background-color: var(--deep-blue);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* 导航栏样式 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: rgba(13, 34, 63, 0.9); /* 略透明深蓝 */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Noto Serif SC', serif; /* 古典标题字体 */
+    font-size: 1.5rem;
+    color: var(--sand-color);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: var(--gold-accent); /* 悬停变金色 */
+    border-bottom: 2px solid var(--gold-accent);
+}
+
+/* 首页主屏 (Hero Section) 样式 - Blue Desert 核心风格 */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* 模拟 Blue Desert 的深邃背景 */
+    background: linear-gradient(180deg, var(--deep-blue) 0%, var(--midnight-blue) 100%);
+    /* 可以添加一张低透明度的星空或沙丘纹理图作为背景 */
+    /* background-image: url('desert-texture.svg'); */ 
+    background-size: cover;
+    padding-top: 60px; /* 避开固定导航栏 */
+}
+
+.hero-content h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 4rem;
+    color: var(--sand-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2rem;
+}
+
+.hero-content h2 {
+    font-size: 1.5rem;
+    color: var(--light-text);
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background-color: var(--gold-accent);
+    color: var(--deep-blue);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #f0c96c; /* 亮一点的金色 */
+    transform: translateY(-2px);
+}
+
+/* 内容板块基础样式 */
+.content-section {
+    padding: 4rem 10%;
+    min-height: 50vh;
+    background-color: var(--midnight-blue);
+    margin-top: 1px; /* 分隔背景色 */
+}
+
+.section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.5rem;
+    color: var(--sand-color);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.history-intro p {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* 卡片样式 */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background-color: rgba(13, 34, 63, 0.7); /* 深蓝半透明 */
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--gold-accent); /* 金色高亮边 */
+    width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card h4 {
+    color: var(--sand-color);
+    margin-bottom: 0.5rem;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--deep-blue);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--midnight-blue);
+}
